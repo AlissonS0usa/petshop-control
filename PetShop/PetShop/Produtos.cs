@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using PetShop.DAO;
 
 namespace PetShop
 {
@@ -18,7 +19,7 @@ namespace PetShop
             InitializeComponent();
             DisplayProduto();
         }
-        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\aliss\Documents\PetShopDb.mdf;Integrated Security=True;Connect Timeout=30");
+        SqlConnection Con = new SqlConnection(Conexao.StringConexao);
         int chave;
         private void DisplayProduto()
         {
@@ -55,7 +56,7 @@ namespace PetShop
         {
             if (txtNomeProd.Text == "" || cbCategoriaProd.SelectedIndex == -1 || txtQtdProd.Text == "" || txtPrecoProd.Text == "")
             {
-                MessageBox.Show("Faltando informacao");
+                MessageBox.Show("Preencha todos os campos obrigatorios.");
             }
             else
             {
@@ -69,7 +70,7 @@ namespace PetShop
                     cmd.Parameters.AddWithValue("@PQ", txtQtdProd.Text);
                     cmd.Parameters.AddWithValue("@PP", txtPrecoProd.Text);
                     cmd.ExecuteNonQuery();
-                    MessageBox.Show("Produto adicionado");
+                    MessageBox.Show("Produto adicionado com sucesso.");
                     Con.Close();
                     DisplayProduto();
                     Clear();
@@ -85,7 +86,7 @@ namespace PetShop
         {
             if (txtNomeProd.Text == "" || cbCategoriaProd.SelectedIndex == -1 || txtQtdProd.Text == "" || txtPrecoProd.Text == "")
             {
-                MessageBox.Show("Faltando informacao");
+                MessageBox.Show("Preencha todos os campos obrigatorios.");
             }
             else
             {
@@ -100,7 +101,7 @@ namespace PetShop
                     cmd.Parameters.AddWithValue("@PP", txtPrecoProd.Text);
                     cmd.Parameters.AddWithValue("@PChave", chave);
                     cmd.ExecuteNonQuery();
-                    MessageBox.Show("Produto Editado!!");
+                    MessageBox.Show("Produto editado com sucesso.");
                     Con.Close();
                     DisplayProduto();
                     Clear();

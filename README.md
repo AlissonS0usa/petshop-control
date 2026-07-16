@@ -1,42 +1,95 @@
-# PetShop
+# PetShop Control
 
-Sistema desktop para gerenciamento de um pet shop, desenvolvido em C# com Windows Forms e SQL Server LocalDB.
+Sistema desktop para gerenciamento de pet shop, desenvolvido em C# com Windows Forms, .NET Framework e SQL Server LocalDB.
+
+O projeto foi criado para centralizar rotinas comuns de uma loja pet: cadastro de funcionarios, clientes e produtos, controle de estoque, registro de vendas e impressao de faturas.
 
 ## Funcionalidades
 
-- Login de funcionarios.
+- Autenticacao de funcionarios por usuario e senha.
 - Cadastro, edicao, remocao e listagem de funcionarios.
 - Cadastro, edicao, remocao e listagem de clientes.
 - Cadastro, edicao, remocao e listagem de produtos.
-- Controle de estoque por categoria de produto.
+- Controle de quantidade em estoque.
+- Painel inicial com resumo de estoque por categoria.
+- Pesquisa de produtos na tela de pagamento.
 - Registro de vendas/pagamentos.
-- Geracao e impressao de fatura.
+- Baixa automatica de estoque ao adicionar produto na fatura.
+- Previa e impressao de fatura.
 
-## Tecnologias
+## Tecnologias utilizadas
 
 - C#
 - Windows Forms
 - .NET Framework 4.7.2
 - SQL Server LocalDB
+- ADO.NET
+- Visual Studio
 
-## Estrutura
+## Estrutura do projeto
 
-- `PetShop/PetShop.sln`: solucao do Visual Studio.
-- `PetShop/PetShop/`: codigo-fonte da aplicacao.
-- `Banco de dados/`: arquivos do banco LocalDB (`.mdf` e `.ldf`).
+```text
+.
+├── Banco de dados/
+│   ├── PetShopDb.mdf
+│   └── PetShopDb_log.ldf
+├── PetShop/
+│   ├── PetShop.sln
+│   └── PetShop/
+│       ├── DAO/
+│       ├── Modelo/
+│       ├── Resources/
+│       └── *.cs
+├── .gitignore
+└── README.md
+```
+
+## Principais telas
+
+- Login
+- Menu principal
+- Funcionarios
+- Clientes
+- Produtos
+- Pagamento/Fatura
 
 ## Como executar
 
-1. Abra `PetShop/PetShop.sln` no Visual Studio.
-2. Verifique se o SQL Server LocalDB esta instalado.
-3. Ajuste a string de conexao nos arquivos C# caso o banco esteja em outro caminho.
-4. Compile e execute o projeto.
+1. Instale o Visual Studio com suporte a desenvolvimento desktop com .NET Framework.
+2. Instale ou habilite o SQL Server LocalDB.
+3. Abra a solucao:
 
-Atualmente o codigo usa uma string de conexao apontando para:
+   ```text
+   PetShop/PetShop.sln
+   ```
+
+4. Compile o projeto no Visual Studio.
+5. Execute a aplicacao.
+
+## Banco de dados
+
+Os arquivos do banco ficam na pasta:
 
 ```text
-C:\Users\aliss\Documents\PetShopDb.mdf
+Banco de dados/
 ```
 
-Se o banco estiver na pasta `Banco de dados`, atualize esse caminho antes de executar.
+A aplicacao localiza automaticamente o arquivo `PetShopDb.mdf` procurando a pasta `Banco de dados` a partir do diretorio de execucao. Isso evita depender de um caminho fixo do computador do desenvolvedor.
+
+## Melhorias ja aplicadas
+
+- Criado README para apresentacao no GitHub.
+- Criado `.gitignore` para evitar envio de arquivos de build.
+- Removidos caminhos fixos da string de conexao.
+- Centralizada a configuracao do banco na classe `Conexao`.
+- Parametrizadas consultas SQL de busca e contagem.
+- Ajustadas mensagens exibidas ao usuario.
+
+## Possiveis proximas melhorias
+
+- Salvar senhas com hash em vez de texto puro.
+- Criar scripts SQL para recriar o banco sem depender dos arquivos `.mdf` e `.ldf`.
+- Melhorar validacoes de campos numericos, como preco e quantidade.
+- Adicionar testes automatizados para regras de estoque e venda.
+- Incluir capturas de tela no README.
 

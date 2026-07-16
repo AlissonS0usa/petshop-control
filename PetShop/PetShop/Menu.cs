@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using PetShop.DAO;
 
 namespace PetShop
 {
@@ -85,12 +86,14 @@ namespace PetShop
             obj1.Show();
             this.Hide();
         }
-        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\aliss\Documents\PetShopDb.mdf;Integrated Security=True;Connect Timeout=30");
+        SqlConnection Con = new SqlConnection(Conexao.StringConexao);
         private void ContaCachorro()
         {
             string Cat = "Cachorro";
             Con.Open();
-            SqlDataAdapter sda = new SqlDataAdapter("Select SUM(ProdQty) from ProdutoTB where ProdCat='" + Cat + "'", Con);
+            SqlCommand cmd = new SqlCommand("Select SUM(ProdQty) from ProdutoTB where ProdCat = @ProdCat", Con);
+            cmd.Parameters.AddWithValue("@ProdCat", Cat);
+            SqlDataAdapter sda = new SqlDataAdapter(cmd);
             DataTable dt = new DataTable();
             sda.Fill(dt);
             lblCachorro.Text = dt.Rows[0][0].ToString();
@@ -100,7 +103,9 @@ namespace PetShop
         {
             string Cat = "Gato";
             Con.Open();
-            SqlDataAdapter sda = new SqlDataAdapter("Select SUM(ProdQty) from ProdutoTB where ProdCat='" + Cat + "'", Con);
+            SqlCommand cmd = new SqlCommand("Select SUM(ProdQty) from ProdutoTB where ProdCat = @ProdCat", Con);
+            cmd.Parameters.AddWithValue("@ProdCat", Cat);
+            SqlDataAdapter sda = new SqlDataAdapter(cmd);
             DataTable dt = new DataTable();
             sda.Fill(dt);
             lblGatos.Text = dt.Rows[0][0].ToString();
@@ -110,7 +115,9 @@ namespace PetShop
         {
             string Cat = "Pássaro";
             Con.Open();
-            SqlDataAdapter sda = new SqlDataAdapter("Select SUM(ProdQty) from ProdutoTB where ProdCat='" + Cat + "'", Con);
+            SqlCommand cmd = new SqlCommand("Select SUM(ProdQty) from ProdutoTB where ProdCat = @ProdCat", Con);
+            cmd.Parameters.AddWithValue("@ProdCat", Cat);
+            SqlDataAdapter sda = new SqlDataAdapter(cmd);
             DataTable dt = new DataTable();
             sda.Fill(dt);
             lblPassaro.Text = dt.Rows[0][0].ToString();

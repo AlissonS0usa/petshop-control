@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using PetShop.DAO;
 
 namespace PetShop
 {
@@ -19,7 +20,7 @@ namespace PetShop
             DisplayCliente();
         }
         int chave;
-        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\aliss\Documents\PetShopDb.mdf;Integrated Security=True;Connect Timeout=30");
+        SqlConnection Con = new SqlConnection(Conexao.StringConexao);
         private void DisplayCliente()
         {
             Con.Open();
@@ -48,7 +49,7 @@ namespace PetShop
         {
             if (txtNomeClie.Text == "" || txtEnderecoClie.Text == "" || txtTelefoneClie.Text == "")
             {
-                MessageBox.Show("Faltando informacao");
+                MessageBox.Show("Preencha todos os campos obrigatorios.");
             }
             else
             {
@@ -61,7 +62,7 @@ namespace PetShop
                     cmd.Parameters.AddWithValue("@CA", txtEnderecoClie.Text);
                     cmd.Parameters.AddWithValue("@CP", txtTelefoneClie.Text);
                     cmd.ExecuteNonQuery();
-                    MessageBox.Show("Cliente adicionado");
+                    MessageBox.Show("Cliente adicionado com sucesso.");
                     Con.Close();
                     DisplayCliente();
                     Clear();
@@ -108,7 +109,7 @@ namespace PetShop
         {
             if (txtNomeClie.Text == "" || txtEnderecoClie.Text == "" || txtTelefoneClie.Text == "")
             {
-                MessageBox.Show("Faltando informacao");
+                MessageBox.Show("Preencha todos os campos obrigatorios.");
             }
             else
             {
@@ -122,7 +123,7 @@ namespace PetShop
                     cmd.Parameters.AddWithValue("@CP", txtTelefoneClie.Text);
                     cmd.Parameters.AddWithValue("@CChave", chave);
                     cmd.ExecuteNonQuery();
-                    MessageBox.Show("Funcionario Editado!!");
+                    MessageBox.Show("Cliente editado com sucesso.");
                     Con.Close();
                     DisplayCliente();
                     Clear();

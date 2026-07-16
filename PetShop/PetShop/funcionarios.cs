@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.Windows.Forms.VisualStyles;
+using PetShop.DAO;
 
 namespace PetShop
 {
@@ -21,7 +22,7 @@ namespace PetShop
             InitializeComponent();
             DisplayFuncionario();
         }
-        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\aliss\Documents\PetShopDb.mdf;Integrated Security=True;Connect Timeout=30");
+        SqlConnection Con = new SqlConnection(Conexao.StringConexao);
         int chave;
         private void DisplayFuncionario()
         {
@@ -48,7 +49,7 @@ namespace PetShop
         {
             if(txtNomeFun.Text == "" || txtEnderecoFun.Text == "" || txtTelefoneFun.Text == "" || txtSenhaFun.Text== "")
             {
-                MessageBox.Show("Faltando informacao");
+                MessageBox.Show("Preencha todos os campos obrigatorios.");
             }
             else
             {
@@ -63,7 +64,7 @@ namespace PetShop
                     cmd.Parameters.AddWithValue("@FP", txtTelefoneFun.Text);
                     cmd.Parameters.AddWithValue("@FPa",txtSenhaFun.Text );
                     cmd.ExecuteNonQuery();
-                    MessageBox.Show("Funcionario adicionado");
+                    MessageBox.Show("Funcionario adicionado com sucesso.");
                     Con.Close();
                     DisplayFuncionario();
                     Clear();
@@ -78,7 +79,7 @@ namespace PetShop
         {
             if (txtNomeFun.Text == "" || txtEnderecoFun.Text == "" || txtTelefoneFun.Text == "" || txtSenhaFun.Text == "")
             {
-                MessageBox.Show("Faltando informacao");
+                MessageBox.Show("Preencha todos os campos obrigatorios.");
             }
             else
             {
@@ -94,7 +95,7 @@ namespace PetShop
                     cmd.Parameters.AddWithValue("@FPa", txtSenhaFun.Text);
                     cmd.Parameters.AddWithValue("@FChave", chave);
                     cmd.ExecuteNonQuery();
-                    MessageBox.Show("Funcionario Editado!!");
+                    MessageBox.Show("Funcionario editado com sucesso.");
                     Con.Close();
                     DisplayFuncionario();
                     Clear();
@@ -130,7 +131,7 @@ namespace PetShop
                     cmd.Parameters.AddWithValue("@FunChave", chave);
                   
                     cmd.ExecuteNonQuery();
-                    MessageBox.Show("Funcionario Removido");
+                    MessageBox.Show("Funcionario removido com sucesso.");
                     Con.Close();
                     DisplayFuncionario();
                     Clear();

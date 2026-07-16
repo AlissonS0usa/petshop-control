@@ -10,6 +10,7 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using PetShop.DAO;
 
 
 namespace PetShop
@@ -26,7 +27,7 @@ namespace PetShop
 
 
         }
-        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\aliss\Documents\PetShopDb.mdf;Integrated Security=True;Connect Timeout=30");
+        SqlConnection Con = new SqlConnection(Conexao.StringConexao);
         private void GetClientes()
         {
             Con.Open();
@@ -66,8 +67,9 @@ namespace PetShop
         private void GetClieNome()
         {
             Con.Open();
-            string Query = "Select * from ClienteTB where ClieID ='" + cbClienteID.SelectedValue.ToString() + "'";
+            string Query = "Select * from ClienteTB where ClieID = @ClieID";
             SqlCommand cmd = new SqlCommand(Query, Con);
+            cmd.Parameters.AddWithValue("@ClieID", cbClienteID.SelectedValue);
             DataTable dt = new DataTable();
             SqlDataAdapter sda = new SqlDataAdapter(cmd);
             sda.Fill(dt);
@@ -143,7 +145,7 @@ namespace PetShop
                 MessageBox.Show("Não tem essa quantidade no estoque");
             }else if(txtPagQtdProduto.Text == "" || chave == 0)
             {
-                MessageBox.Show("Faltando informação");
+                MessageBox.Show("Faltando informacao");
             }
             else
             {
@@ -179,7 +181,7 @@ namespace PetShop
                 GrdTotal = GrdTotal + total;
                 dgvFaturaProduto.Rows.Add(newRow);
                 n++;
-                lblTotal.Text = "Rs" + GrdTotal;
+                lblTotal.Text = "R$ " + GrdTotal;
                 UpdateStock();
                 Reiniciar();
                 
@@ -242,11 +244,11 @@ namespace PetShop
 
         private void btnPesquisarCliente_Click(object sender, EventArgs e)
         {
-            string sql = "SELECT * FROM ProdutoTB WHERE ProdName LIKE '%" + txtPagNomeProduto.Text + "%'" +
-               "ORDER BY ProdName";
+            string sql = "SELECT * FROM ProdutoTB WHERE ProdName LIKE @ProdName ORDER BY ProdName";
 
             SqlConnection connection = Con;
             SqlCommand cmd = new SqlCommand(sql, connection);
+            cmd.Parameters.AddWithValue("@ProdName", "%" + txtPagNomeProduto.Text + "%");
             connection.Open();
 
             DataTable dt = new DataTable();
@@ -291,7 +293,7 @@ namespace PetShop
                 e.Graphics.DrawString("" + total1, new Font("Century Gothic", 8, FontStyle.Bold), Brushes.Blue, new Point(235, pos));
                 pos = pos + 20;
             }
-            e.Graphics.DrawString("Geral total: Rs" + GrdTotal, new Font("Century Gothic", 12, FontStyle.Bold), Brushes.Crimson, new Point(50, pos + 50));
+            e.Graphics.DrawString("Total geral: R$ " + GrdTotal, new Font("Century Gothic", 12, FontStyle.Bold), Brushes.Crimson, new Point(50, pos + 50));
             e.Graphics.DrawString("*************PetShop*************", new Font("Century Gothic", 12, FontStyle.Bold), Brushes.Red, new Point(10, pos + 85));
             dgvFaturaProduto.Rows.Clear();
             dgvFaturaProduto.Refresh();

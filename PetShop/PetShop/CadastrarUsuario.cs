@@ -8,6 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using PetShop.DAO;
 
 namespace PetShop
 {
@@ -17,7 +18,7 @@ namespace PetShop
         {
             InitializeComponent();
         }
-        SqlConnection Con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\aliss\Documents\PetShopDb.mdf;Integrated Security=True;Connect Timeout=30");
+        SqlConnection Con = new SqlConnection(Conexao.StringConexao);
 
         private void CadastrarUsuario_Load(object sender, EventArgs e)
         {
@@ -35,7 +36,7 @@ namespace PetShop
         {
             if (txtNomeCad.Text == "" || txtEnderecoCad.Text == "" || txtTelefoneCad.Text == "" || txtSenhaCad.Text == "")
             {
-                MessageBox.Show("Faltando informacao");
+                MessageBox.Show("Preencha todos os campos obrigatorios.");
             }
             else
             {
@@ -50,7 +51,7 @@ namespace PetShop
                     cmd.Parameters.AddWithValue("@FP", txtTelefoneCad.Text);
                     cmd.Parameters.AddWithValue("@FPa", txtSenhaCad.Text);
                     cmd.ExecuteNonQuery();
-                    MessageBox.Show("Funcionario adicionado");
+                    MessageBox.Show("Funcionario adicionado com sucesso.");
                     Con.Close();
                     
                     Clear();

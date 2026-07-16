@@ -182,7 +182,7 @@
             this.lblTotal.Name = "lblTotal";
             this.lblTotal.Size = new System.Drawing.Size(35, 24);
             this.lblTotal.TabIndex = 46;
-            this.lblTotal.Text = "Rs";
+            this.lblTotal.Text = "R$";
             // 
             // label10
             // 

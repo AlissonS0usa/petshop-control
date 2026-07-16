@@ -16,6 +16,7 @@ O projeto foi criado para centralizar rotinas comuns de uma loja pet: cadastro d
 - Registro de vendas/pagamentos.
 - Baixa automatica de estoque ao adicionar produto na fatura.
 - Previa e impressao de fatura.
+- Senhas armazenadas com hash PBKDF2 e salt individual.
 
 ## Tecnologias utilizadas
 
@@ -84,12 +85,12 @@ A aplicacao localiza automaticamente o arquivo `PetShopDb.mdf` procurando a past
 - Centralizada a configuracao do banco na classe `Conexao`.
 - Parametrizadas consultas SQL de busca e contagem.
 - Ajustadas mensagens exibidas ao usuario.
+- Adicionado hash de senha com PBKDF2.
+- Adicionada migracao automatica de senha antiga em texto puro no proximo login valido.
 
 ## Possiveis proximas melhorias
 
-- Salvar senhas com hash em vez de texto puro.
 - Criar scripts SQL para recriar o banco sem depender dos arquivos `.mdf` e `.ldf`.
 - Melhorar validacoes de campos numericos, como preco e quantidade.
 - Adicionar testes automatizados para regras de estoque e venda.
 - Incluir capturas de tela no README.
-

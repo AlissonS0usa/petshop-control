@@ -60,6 +60,7 @@
     </Compile>
     <Compile Include="DAO\Conexao.cs" />
     <Compile Include="DAO\LoginDaoComando.cs" />
+    <Compile Include="DAO\SenhaHelper.cs" />
     <Compile Include="Form1.cs">
       <SubType>Form</SubType>
     </Compile>

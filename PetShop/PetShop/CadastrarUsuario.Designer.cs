@@ -128,6 +128,7 @@
             // 
             this.txtSenhaCad.Location = new System.Drawing.Point(24, 460);
             this.txtSenhaCad.Name = "txtSenhaCad";
+            this.txtSenhaCad.PasswordChar = '*';
             this.txtSenhaCad.Size = new System.Drawing.Size(354, 22);
             this.txtSenhaCad.TabIndex = 19;
             // 

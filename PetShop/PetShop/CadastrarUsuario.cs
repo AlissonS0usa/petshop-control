@@ -43,13 +43,14 @@ namespace PetShop
                 try
                 {
                     Con.Open();
+                    Conexao.PrepararBanco(Con);
                     SqlCommand cmd = new SqlCommand("insert into FuncionarioTB (FunName,FunAdd,FunDOB,FunPhone,FunPass) values(@FN,@FA,@FD,@FP,@FPa)", Con
                         );
                     cmd.Parameters.AddWithValue("@FN", txtNomeCad.Text);
                     cmd.Parameters.AddWithValue("@FA", txtEnderecoCad.Text);
                     cmd.Parameters.AddWithValue("@FD", dateNascCad.Value.Date);
                     cmd.Parameters.AddWithValue("@FP", txtTelefoneCad.Text);
-                    cmd.Parameters.AddWithValue("@FPa", txtSenhaCad.Text);
+                    cmd.Parameters.AddWithValue("@FPa", SenhaHelper.GerarHash(txtSenhaCad.Text));
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Funcionario adicionado com sucesso.");
                     Con.Close();

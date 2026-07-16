@@ -268,6 +268,7 @@ namespace PetShop
             // 
             this.txtSenhaFun.Location = new System.Drawing.Point(830, 96);
             this.txtSenhaFun.Name = "txtSenhaFun";
+            this.txtSenhaFun.PasswordChar = '*';
             this.txtSenhaFun.Size = new System.Drawing.Size(169, 22);
             this.txtSenhaFun.TabIndex = 7;
             // 

@@ -1,42 +1,68 @@
-﻿using System;
-using System.Collections.Generic;
+using System;
 using System.Data.SqlClient;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace PetShop.DAO
 {
     class LoginDaoComando
     {
-        
         public bool tem = false;
         public String menssagem = "";
-        SqlCommand cmd = new SqlCommand();
         Conexao conx = new Conexao();
-        SqlDataReader dr;
+
         public bool verificaLogin(String usuario, String senha)
         {
-            cmd.CommandText = "select * from FuncionarioTB where FunName = @usuario and FunPass = @senha";
-            cmd.Parameters.AddWithValue("@usuario", usuario);
-            cmd.Parameters.AddWithValue("@senha", senha);
-            
-
             try
             {
-                cmd.Connection = conx.conectar();
-                dr = cmd.ExecuteReader();
-                if(dr.HasRows)
+                SqlConnection conexao = conx.conectar();
+                int funcionarioId = 0;
+                string senhaBanco = "";
+
+                using (SqlCommand cmd = new SqlCommand("select FunNum, FunPass from FuncionarioTB where FunName = @usuario", conexao))
                 {
-                    tem= true;
+                    cmd.Parameters.AddWithValue("@usuario", usuario);
+
+                    using (SqlDataReader dr = cmd.ExecuteReader())
+                    {
+                        if (dr.Read())
+                        {
+                            funcionarioId = Convert.ToInt32(dr["FunNum"]);
+                            senhaBanco = dr["FunPass"].ToString();
+                        }
+                    }
+                }
+
+                if (funcionarioId > 0 && SenhaHelper.Verificar(senha, senhaBanco))
+                {
+                    tem = true;
+
+                    if (!SenhaHelper.EstaComHash(senhaBanco))
+                    {
+                        AtualizarSenhaParaHash(conexao, funcionarioId, senha);
+                    }
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
             }
+            finally
+            {
+                conx.desconectar();
+            }
+
             return tem;
+        }
+
+        private void AtualizarSenhaParaHash(SqlConnection conexao, int funcionarioId, string senha)
+        {
+            using (SqlCommand cmd = new SqlCommand("update FuncionarioTB set FunPass = @senha where FunNum = @id", conexao))
+            {
+                cmd.Parameters.AddWithValue("@senha", SenhaHelper.GerarHash(senha));
+                cmd.Parameters.AddWithValue("@id", funcionarioId);
+                cmd.ExecuteNonQuery();
+            }
         }
     }
 }
+

@@ -33,6 +33,10 @@ namespace PetShop
             var ds = new DataSet();
             sda.Fill(ds);
             dgvFuncionario.DataSource = ds.Tables[0];
+            if (dgvFuncionario.Columns.Count > 5)
+            {
+                dgvFuncionario.Columns[5].Visible = false;
+            }
 
 
             Con.Close();
@@ -56,13 +60,14 @@ namespace PetShop
                 try
                 {
                     Con.Open();
+                    Conexao.PrepararBanco(Con);
                     SqlCommand cmd = new SqlCommand("insert into FuncionarioTB (FunName,FunAdd,FunDOB,FunPhone,FunPass) values(@FN,@FA,@FD,@FP,@FPa)", Con 
                         );
                     cmd.Parameters.AddWithValue("@FN", txtNomeFun.Text);
                     cmd.Parameters.AddWithValue("@FA", txtEnderecoFun.Text);
                     cmd.Parameters.AddWithValue("@FD", dateNascFun.Value.Date);
                     cmd.Parameters.AddWithValue("@FP", txtTelefoneFun.Text);
-                    cmd.Parameters.AddWithValue("@FPa",txtSenhaFun.Text );
+                    cmd.Parameters.AddWithValue("@FPa", SenhaHelper.GerarHash(txtSenhaFun.Text));
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Funcionario adicionado com sucesso.");
                     Con.Close();
@@ -77,7 +82,7 @@ namespace PetShop
 
         private void btnEditarFun_Click(object sender, EventArgs e)
         {
-            if (txtNomeFun.Text == "" || txtEnderecoFun.Text == "" || txtTelefoneFun.Text == "" || txtSenhaFun.Text == "")
+            if (txtNomeFun.Text == "" || txtEnderecoFun.Text == "" || txtTelefoneFun.Text == "")
             {
                 MessageBox.Show("Preencha todos os campos obrigatorios.");
             }
@@ -86,13 +91,22 @@ namespace PetShop
                 try
                 {
                     Con.Open();
-                    SqlCommand cmd = new SqlCommand("Update FuncionarioTB set FunName=@FN,FunAdd=@FA,FunDOB=@FD,FunPhone=@FP,FunPass=@FPa where FunNum=@FChave", Con
-                        );
+                    Conexao.PrepararBanco(Con);
+                    SqlCommand cmd;
+                    if (txtSenhaFun.Text == "")
+                    {
+                        cmd = new SqlCommand("Update FuncionarioTB set FunName=@FN,FunAdd=@FA,FunDOB=@FD,FunPhone=@FP where FunNum=@FChave", Con);
+                    }
+                    else
+                    {
+                        cmd = new SqlCommand("Update FuncionarioTB set FunName=@FN,FunAdd=@FA,FunDOB=@FD,FunPhone=@FP,FunPass=@FPa where FunNum=@FChave", Con);
+                        cmd.Parameters.AddWithValue("@FPa", SenhaHelper.GerarHash(txtSenhaFun.Text));
+                    }
+
                     cmd.Parameters.AddWithValue("@FN", txtNomeFun.Text);
                     cmd.Parameters.AddWithValue("@FA", txtEnderecoFun.Text);
                     cmd.Parameters.AddWithValue("@FD", dateNascFun.Value.Date);
                     cmd.Parameters.AddWithValue("@FP", txtTelefoneFun.Text);
-                    cmd.Parameters.AddWithValue("@FPa", txtSenhaFun.Text);
                     cmd.Parameters.AddWithValue("@FChave", chave);
                     cmd.ExecuteNonQuery();
                     MessageBox.Show("Funcionario editado com sucesso.");
@@ -114,7 +128,7 @@ namespace PetShop
             txtEnderecoFun.Text = dgvFuncionario.CurrentRow.Cells[2].Value.ToString();
             dateNascFun.Value = Convert.ToDateTime(dgvFuncionario.CurrentRow.Cells[3].Value);
             txtTelefoneFun.Text = dgvFuncionario.CurrentRow.Cells[4].Value.ToString();
-            txtSenhaFun.Text = dgvFuncionario.CurrentRow.Cells[5].Value.ToString();
+            txtSenhaFun.Text = "";
         }
 
         private void btnRemoverFun_Click(object sender, EventArgs e)

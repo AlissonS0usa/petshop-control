@@ -7,6 +7,7 @@ namespace PetShop.DAO
     public class Conexao
     {
         SqlConnection Con = new SqlConnection();
+        private static bool bancoPreparado = false;
 
         public static string StringConexao
         {
@@ -45,8 +46,31 @@ namespace PetShop.DAO
             {
                 Con.Open();
             }
+            PrepararBanco(Con);
             return Con;
 
+        }
+
+        public static void PrepararBanco(SqlConnection conexao)
+        {
+            if (bancoPreparado)
+            {
+                return;
+            }
+
+            try
+            {
+                using (SqlCommand cmd = new SqlCommand("ALTER TABLE FuncionarioTB ALTER COLUMN FunPass NVARCHAR(255) NOT NULL", conexao))
+                {
+                    cmd.ExecuteNonQuery();
+                }
+
+                bancoPreparado = true;
+            }
+            catch
+            {
+                bancoPreparado = true;
+            }
         }
         public void desconectar()
         {
@@ -57,4 +81,3 @@ namespace PetShop.DAO
         }
     }
 }
-
